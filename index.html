@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bánh Bao Tracker | Da Nang Live Map</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="midnight-mode">
+    <div id="app">
+        <!-- Floating Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <span class="pulse-icon">🥟</span>
+                <h1>Bánh Bao Tracker</h1>
+            </div>
+            <div id="weather-display" class="weather-pill">
+                <span id="temp">--°C</span>
+                <span id="condition">Loading Weather...</span>
+            </div>
+        </header>
+
+        <!-- Main Map Container -->
+        <div id="map-container">
+            <div id="map"></div>
+        </div>
+
+        <!-- Sidebar / Details Panel -->
+        <div id="details-panel" class="panel-hidden">
+            <button id="close-panel" class="close-btn">&times;</button>
+            <div id="vendor-info">
+                <img id="vendor-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=vendor1" alt="Vendor">
+                <div class="header-stack">
+                    <h2 id="vendor-name">Bánh Bao Nóng Hổi</h2>
+                    <span id="vendor-status" class="status-badge">Vending</span>
+                </div>
+                
+                <!-- Stock Levels -->
+                <div class="stock-container">
+                    <div class="stock-item">
+                        <div class="row-spaced"><span>Pork (Thịt)</span> <span id="stock-pork">--</span></div>
+                        <div class="progress-bar"><div id="bar-pork" class="progress"></div></div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="row-spaced"><span>Beef (Bò)</span> <span id="stock-beef">--</span></div>
+                        <div class="progress-bar"><div id="bar-beef" class="progress"></div></div>
+                    </div>
+                    <div class="stock-item">
+                        <div class="row-spaced"><span>Chicken (Gà)</span> <span id="stock-chicken">--</span></div>
+                        <div class="progress-bar"><div id="bar-chicken" class="progress"></div></div>
+                    </div>
+                </div>
+
+                <div class="eta-box">
+                    <span class="label">ETA:</span>
+                    <span id="eta-value" class="value shimmer">Calculating Route...</span>
+                </div>
+                
+                <div class="qr-box">
+                    <p>Tip/Pay with ZaloPay</p>
+                    <img id="vietqr-img" src="" alt="VietQR">
+                </div>
+                <button id="play-sound" class="btn-primary">🔊 Play Jingle</button>
+            </div>
+        </div>
+
+
+
+        <!-- Map Controls -->
+        <div class="map-controls">
+            <button id="locate-me" title="My Location">📍</button>
+            <button id="toggle-map-mode" title="Toggle Map Theme">🌓 Theme</button>
+
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Antigravity Context Guardian - Bánh Bao Tracker
+node_modules/
+dist/
+.DS_Store
+.git/
+.env
+*.log
